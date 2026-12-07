@@ -23,8 +23,10 @@
 
 ## 30 秒で始める
 
-1. [Releases](https://github.com/piguo45/single-file-wbs/releases/latest) から `wbs_viewer.html` をダウンロード
-2. Chrome で開く (`file://` のままでよい)
+1. Chrome で **[GitHub Pages 版](https://tocky.github.io/single-file-wbs/)** を開く。またはローカル版として [Releases](https://github.com/piguo45/single-file-wbs/releases/latest) から `wbs_viewer.html` をダウンロードして開く (`file://` のままでよい)
+   - **データはどこにも送信されない**。Pages 版で配信されるのはビューアだけで、`wbs.json` はブラウザがローカルで読み書きする
+   - Pages 版は常に最新版。版を固定したい・社内ポリシーで外部サイトのファイルアクセスが禁止されている場合はローカル版を使う
+2. (同梱データを使う場合) リポジトリから `wbs_sample.json` / `wbs_roadmap.json` を手元に置く
 3. **「ファイルを開く」** (同じボタンへのドラッグ&ドロップでも可) で同梱データを読み込む
    - **`wbs_sample.json`** — 架空のサンプル。フォーマットのお手本
    - **`wbs_roadmap.json`** — 本ツール自身の開発計画 (実データ。Issue と連動し Claude Code が保守)
@@ -101,7 +103,7 @@
 <details>
 <summary>⚠ 編集 ON には「ファイルの選び直し」が必要 (クリックで手順を表示)</summary>
 
-「編集」ボタンを押すと、いきなり **ファイルの保存ダイアログが開く**。これは故障ではない。Chrome のセキュリティ上、**ブラウザがファイルに書き込む許可を得るには、保存ダイアログでユーザー自身がファイルを選ぶ必要がある** ためだ (`file://` で開くツールの宿命)。
+「編集」ボタンを押すと、いきなり **ファイルの保存ダイアログが開く**。これは故障ではない。Chrome のセキュリティ上、**ブラウザがファイルに書き込む許可を得るには、保存ダイアログでユーザー自身がファイルを選ぶ必要がある** ためだ (`file://` で開くツールの宿命)。**Pages 版 (https) では、この選び直しの代わりにブラウザの許可プロンプトで書き込みを許可できる。**
 
 1. **「編集」ボタン** を押す。保存ダイアログが開く
 2. **いま開いている `wbs.json` と同じファイル** をそのまま選んで「保存」する
@@ -163,7 +165,7 @@ WBS が続かない最大の理由は **「更新の手間」** にある。こ�
 
 ## 動作環境
 
-**Google Chrome (最新版) 推奨**。File System Access API を使うため **Chromium 系ブラウザ専用** で、`file://` 直開きで動く。
+**Google Chrome (最新版) 推奨**。File System Access API を使うため **Chromium 系ブラウザ専用** で、**GitHub Pages 版 (https://tocky.github.io/single-file-wbs/)** でも `file://` 直開きでも動く。
 
 - **Microsoft Edge** などの Chromium 系でも動く (エンジンが同じため。検証は Chrome で実施)
 - 会社管理のブラウザでは、ポリシーで File System Access が無効だと **編集機能が使えない** ことがある (閲覧は可能。`edge://policy` で確認できる)

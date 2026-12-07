@@ -1526,6 +1526,77 @@
               "note": "#20 CLAUDE.md/CLAUDE.en.md/README の開き方節"
             }
           ]
+        },
+        {
+          "id": "9",
+          "name": "v1.8.0: GitHub Pages 公開",
+          "note": "#24：https://github.com/tocky/single-file-wbs/issues/24",
+          "children": [
+            {
+              "id": "9.1",
+              "name": "index.html 転送",
+              "qty": 1,
+              "hours": 1,
+              "assignee": "tocky",
+              "plan": {
+                "start": "2026-12-07",
+                "end": "2026-12-07"
+              },
+              "actual": {
+                "start": "2026-12-07",
+                "end": "2026-12-07"
+              },
+              "note": "#24 ルート index.html から wbs_viewer.html へ転送(クエリ・ハッシュ保持・meta refresh フォールバック)＋.nojekyll"
+            },
+            {
+              "id": "9.2",
+              "name": "Pages 有効化",
+              "qty": 1,
+              "hours": 1,
+              "assignee": "tocky",
+              "plan": {
+                "start": "2026-12-07",
+                "end": "2026-12-07"
+              },
+              "actual": {
+                "start": "2026-12-07",
+                "end": "2026-12-07"
+              },
+              "note": "#24 main / ルートを配信元に設定。https://tocky.github.io/single-file-wbs/"
+            },
+            {
+              "id": "9.3",
+              "name": "ドキュメント更新",
+              "qty": 1,
+              "hours": 1,
+              "assignee": "tocky",
+              "plan": {
+                "start": "2026-12-07",
+                "end": "2026-12-07"
+              },
+              "actual": {
+                "start": "2026-12-07",
+                "end": "2026-12-07"
+              },
+              "note": "#24 README/README.en/CLAUDE.md/CLAUDE.en.md に Pages 版の開き方・データ非送信を追記"
+            },
+            {
+              "id": "9.4",
+              "name": "Pages 版実機スモーク",
+              "qty": 1,
+              "hours": 1,
+              "assignee": "tocky",
+              "plan": {
+                "start": "2026-12-07",
+                "end": "2026-12-07"
+              },
+              "actual": {
+                "start": "2026-12-07",
+                "end": "2026-12-07"
+              },
+              "note": "#24 人間確認：開く・更新・編集保存・最近▾ 再オープン"
+            }
+          ]
         }
       ]
     }
