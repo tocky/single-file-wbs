@@ -266,7 +266,11 @@ Hand the fuzzy "what does this task wait on" to an AI. The steps are determinist
     - Active (within deadline) = on the today line (start drift is not shown)
     - Everything else (not started, not yet due, etc.) = on the today line
     - A collapsed node contributes a single aggregated point. No explicit today line is drawn (today is the reference).
-  - **Milestone lines** (per-project `milestones`, arbitrary color; **default = Okabe-Ito mauve `#cc79a7`**).
+  - **Milestone lines** (per-project `milestones`, arbitrary color; **default = Okabe-Ito mauve `#cc79a7`**). Gantt rows only get the **full-height dashed line**.
+- **Milestone band (#26)**: milestone labels are drawn in a **dedicated band at the top of the time-view header** (never over Gantt rows / WBS bars; the header is sticky, so labels stay visible while scrolling vertically).
+  At the same height in the left header sits **`▼/▶ Milestone (N)`** (N = count within the visible range); click to **expand / fold** (localStorage `wbsMsFold`; default = expanded).
+  **Expanded** = nearby labels are pushed into vertical lanes and shown in full (the band grows by the lane count); **folded** = one line; labels that don't fit before the next milestone line are shortened with "…", and same-day/crowded ones without room are not drawn (full text and date in each label's tooltip; the count in the heading's (N)).
+  Label widths are **measured** with canvas `measureText` (a chars × constant estimate overshoots for half-width text and inflates the lane count). The band is **time view only** (no band in the progress/structure views or when no milestone is in range = same size as before). Both headers grow by the CSS variable `--ms-h` so rows stay aligned.
 
 ## Broken input (graceful degradation)
 
