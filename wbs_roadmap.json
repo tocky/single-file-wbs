@@ -1544,7 +1544,7 @@
               },
               "actual": {
                 "start": "2026-12-07",
-                "end": null
+                "end": "2026-12-07"
               },
               "note": "#24 ルート index.html から wbs_viewer.html へ転送(クエリ・ハッシュ保持・meta refresh フォールバック)＋.nojekyll"
             },
@@ -1560,7 +1560,7 @@
               },
               "actual": {
                 "start": "2026-12-07",
-                "end": null
+                "end": "2026-12-07"
               },
               "note": "#24 main / ルートを配信元に設定。https://tocky.github.io/single-file-wbs/"
             },
@@ -1576,7 +1576,7 @@
               },
               "actual": {
                 "start": "2026-12-07",
-                "end": null
+                "end": "2026-12-07"
               },
               "note": "#24 README/README.en/CLAUDE.md/CLAUDE.en.md に Pages 版の開き方・データ非送信を追記"
             },
@@ -1591,8 +1591,8 @@
                 "end": "2026-12-07"
               },
               "actual": {
-                "start": null,
-                "end": null
+                "start": "2026-12-07",
+                "end": "2026-12-07"
               },
               "note": "#24 人間確認：開く・更新・編集保存・最近▾ 再オープン"
             }
