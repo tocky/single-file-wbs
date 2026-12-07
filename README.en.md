@@ -23,8 +23,10 @@ Humans edit via the GUI; AI edits via raw JSON and [`CLAUDE.md`](CLAUDE.md) — 
 
 ## Start in 30 seconds
 
-1. Download `wbs_viewer.html` from [Releases](https://github.com/piguo45/single-file-wbs/releases/latest)
-2. Open it in Chrome (plain `file://` is fine)
+1. Open the **[GitHub Pages version](https://tocky.github.io/single-file-wbs/)** in Chrome, or download `wbs_viewer.html` from [Releases](https://github.com/piguo45/single-file-wbs/releases/latest) and open it locally (plain `file://` is fine)
+   - **Your data is never uploaded.** Pages only serves the viewer; `wbs.json` is read and written locally by the browser
+   - The Pages version is always the latest. Use the local version to pin a version, or if corporate policy blocks file access from external sites
+2. (To try the bundled data) get `wbs_sample.json` / `wbs_roadmap.json` from the repository
 3. Load a bundled data file via **Open file** (or drag & drop onto that same button)
    - **`wbs_sample.json`** — fictional sample, a format reference
    - **`wbs_roadmap.json`** — this tool's own development plan (real data, linked to GitHub issues and maintained by Claude Code)
@@ -163,7 +165,7 @@ The bundled [`CLAUDE.md`](CLAUDE.md) ([English: `CLAUDE.en.md`](CLAUDE.en.md)) t
 
 ## Requirements
 
-**Google Chrome (latest) recommended.** It uses the File System Access API, so a **Chromium-based browser is required**; opening directly via `file://` works fine.
+**Google Chrome (latest) recommended.** It uses the File System Access API, so a **Chromium-based browser is required**; it works both from **GitHub Pages (https://tocky.github.io/single-file-wbs/)** and directly via `file://`.
 
 - **Microsoft Edge** and other Chromium-based browsers work too (same engine; development testing is done on Chrome)
 - On corporate-managed browsers, the File System Access API may be disabled by policy — viewing still works, but **editing won't** (check `edge://policy`)

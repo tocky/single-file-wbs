@@ -45,6 +45,9 @@
 - **Google Chrome (最新版) 推奨**。Edge 等の **Chromium 系でも動作** (検証は Chrome で実施)。Firefox/Safari は不可 (File System Access API 未対応)。
 - 会社管理ブラウザはポリシーで File System Access が無効だと編集不可 (閲覧は可)。
 - HTTP サーバー不要・外部ライブラリ/CDN 不要。`wbs_viewer.html` を **file:// でそのまま開く**。
+- **GitHub Pages 版 (#24)**：https://tocky.github.io/single-file-wbs/ (ルート `index.html` が `wbs_viewer.html` へ転送・クエリ/ハッシュ保持・`.nojekyll` で無変換配信)。
+  配信されるのはビューアのみで**データは送信しない** (`wbs.json` はブラウザがローカルで読み書き)。https では権限 API (`requestPermission`) が使えるため、
+  編集 ON の書き込み許可は**許可プロンプト**で取れる (file:// の「保存ダイアログで選び直し」は不要＝`ensureWritable` の段階的フォールバックが自動で選ぶ)。常に最新版なので版固定はローカル版で。
 
 ## 開き方・更新
 1. Chrome で `wbs_viewer.html` を開く。
@@ -299,7 +302,7 @@
 - **複数行の `note` は編集モードで触ると 1 行に平坦化**される (input が改行を保持できない)。
 
 ## メモ
-- Chromium 系 (Chrome 推奨)・file:// 前提 (File System Access API を使用)。
+- Chromium 系 (Chrome 推奨)・file:// と GitHub Pages (https) の両対応 (File System Access API を使用)。
 - 自分の実データ `wbs.json` は**既定で gitignore 済み** (誤コミット防止)。`wbs-archive-*.json` も既定で無視。サンプル＝`wbs_sample.json`／開発計画＝`wbs_roadmap.json`。
 
 ## 開発運用：`/pm` スキル (Issue × WBS メンテ) — 完全リファレンス

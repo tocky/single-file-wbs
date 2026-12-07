@@ -45,6 +45,9 @@ To keep the file from growing forever, **move old completed tasks out of the cur
 - **Google Chrome (latest) recommended**. **Chromium-based browsers (e.g., Edge) work too** (testing is done on Chrome). Firefox/Safari are not supported (no File System Access API).
 - On corporate-managed browsers, editing is unavailable if File System Access is disabled by policy (viewing still works).
 - No HTTP server, no external libraries / CDN. Open `wbs_viewer.html` **directly via file://**.
+- **GitHub Pages version (#24)**: https://tocky.github.io/single-file-wbs/ (the root `index.html` redirects to `wbs_viewer.html`, keeping query/hash; `.nojekyll` serves files as-is).
+  Only the viewer is served — **no data is uploaded** (`wbs.json` is read/written locally by the browser). Over https the permission API (`requestPermission`) works,
+  so Edit ON obtains write access via a **permission prompt** (no file:// style "re-select in a save dialog"; `ensureWritable`'s staged fallback picks the path automatically). It is always the latest version; use the local copy to pin a version.
 
 ## Opening / reloading
 1. Open `wbs_viewer.html` in Chrome.
@@ -304,7 +307,7 @@ Avoid the following when entering data (nothing crashes, but display degrades).
 - **Multi-line `note` values get flattened to one line** when touched in edit mode (inputs cannot hold line breaks).
 
 ## Notes
-- Chromium-based browsers (Chrome recommended), file:// based (uses the File System Access API).
+- Chromium-based browsers (Chrome recommended), works via file:// and GitHub Pages (https) (uses the File System Access API).
 - Your own `wbs.json` is **gitignored by default** (prevents accidental commits). `wbs-archive-*.json` is ignored too. Sample = `wbs_sample.json`; development plan = `wbs_roadmap.json`.
 
 ## Dev workflow: the `/pm` skill (Issue × WBS maintenance)
