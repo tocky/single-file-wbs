@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIxMCIgY3k9IjEwIiByPSI5LjYiIGZpbGw9IiMxZTJmNjMiLz48cmVjdCB4PSI0LjIiIHk9IjQuOCIgd2lkdGg9IjcuNSIgaGVpZ2h0PSIyLjciIHJ4PSIxIiBmaWxsPSIjN2RhNGY3Ii8+PHJlY3QgeD0iNiIgeT0iOC42IiB3aWR0aD0iOS4zIiBoZWlnaHQ9IjIuNyIgcng9IjEiIGZpbGw9IiNjZGQ5ZjUiLz48cmVjdCB4PSI0LjgiIHk9IjEyLjQiIHdpZHRoPSI1LjgiIGhlaWdodD0iMi43IiByeD0iMSIgZmlsbD0iIzdkYTRmNyIvPjxwb2x5bGluZSBwb2ludHM9IjEyLjgsMy4yIDkuOCw5LjYgMTMuOCwxMS4yIDEwLjgsMTYuOCIgc3Ryb2tlPSIjZTExZDQ4IiBzdHJva2Utd2lkdGg9IjEuOCIgZmlsbD0ibm9uZSIvPjwvc3ZnPg==">
 <style>
   :root{
-    --day-w:22px; --row-h:30px; --header-h:48px; --tab-h:22px; --pv-pad:14px;
+    --day-w:22px; --row-h:30px; --header-h:48px; --ms-h:0px; --tab-h:22px; --pv-pad:14px;
     --border:#d7dbe0; --btn-border:#9aa2ad; --grid:#eceef1; --line:#c5cad3; --weekend:#fbeef1;  /* line=表の区切り（縦横共通・青帯と色相で区別できるグレー）。--grid はガント日グリッド用 */  /* btn-border=操作物の輪郭（罫線より濃く・WCAG非テキスト3:1寄り） */
     --text:#1f2430; --muted:#6b7280; --ym-fg:#11161f;  /* 年月ラベル: 日付の数字(--text)より一段濃い=月>日の階層 */
     --actual:#2f6fed;  /* 実績は全階層で同色（親もリーフも同じ＝何のバーか一目で分かる・#65）。階層は行背景＋左表で表現 */
@@ -88,8 +88,13 @@
   #left::-webkit-scrollbar{display:none} #left{scrollbar-width:none}
   #right{flex:1 1 auto;overflow:auto;position:relative}
   #right.pview{overflow-x:hidden}   /* 進捗ビュー＝0-100%を幅に収めて全表示（横スクロール無し・左の折りたたみで幅が変われば追従） */
-  .head{height:var(--header-h);position:sticky;top:0;z-index:4;background:var(--head-bg);border-bottom:2px solid var(--border)}
-  #leftHead{display:flex}
+  .head{height:calc(var(--header-h) + var(--ms-h));position:sticky;top:0;z-index:4;background:var(--head-bg);border-bottom:2px solid var(--border)}
+  #leftHead{display:flex;padding-top:var(--ms-h)}                              /* MS帯(#26)ぶん左ヘッダも伸ばして右と行位置を揃える（時間ビュー以外は--ms-h=0） */
+  #msHead{position:absolute;top:0;left:0;right:0;height:var(--ms-h);display:flex;align-items:flex-start;gap:4px;padding:3px 8px;
+          font-size:11px;font-weight:600;color:#8a5a78;border-bottom:1px solid var(--border);cursor:pointer;white-space:nowrap;user-select:none}
+  #msHead .caret{color:#8a5a78}
+  #msband{position:relative;border-bottom:1px solid var(--border)}             /* MSラベル専用帯(#26)：ラベルはここだけに描き、ガント行には点線のみ＝WBS行と重ならない */
+  #msband svg{display:block}
   #leftHead .h{padding:4px 5px;border-right:1px solid var(--border);font-weight:600;position:relative;
                display:flex;align-items:center;justify-content:center;height:var(--header-h);white-space:nowrap}
   .colrs{position:absolute;top:0;right:-3px;width:7px;height:100%;cursor:col-resize;z-index:6}  /* 作業項目列の幅ドラッグ用ハンドル */
@@ -398,7 +403,7 @@
       addTask:"＋タスク",addTaskTip:"タスクを追加",up:"上へ",down:"下へ",addBelow:"下に作業を追加",del:"削除",
       addChild:"子タスクを追加（入れ子にする）",addChildLabel:"＋子",
       unsaved:"未保存の変更あり…",savedAt:"",saveFail:"保存失敗",savePending:"未保存（外部変更のため保留）",
-      calTip:"カレンダーから選択",addMs:"＋MS",addMsTip:"マイルストーンを追加",msLabelPh:"マイルストーン名",milestone:"マイルストーン",
+      calTip:"カレンダーから選択",addMs:"＋MS",addMsTip:"マイルストーンを追加",msLabelPh:"マイルストーン名",milestone:"マイルストーン",msFoldTip:"クリックでマイルストーン帯を1段にたたむ（収まらない名前は省略・全文はホバー）",msExpandTip:"クリックでマイルストーン帯を展開（全ラベルを表示）",
       startDelayTip:n=>`着手遅れ +${n}日`, endDelayTip:(n,act)=>`終了遅延 +${n}日${act?"・進行中":""}`,
       structCritTip:"クリティカルパス上のタスク（この経路が延びると全体が延びる）",
       structPredTip:ids=>`先行: ${ids}`, structSuccTip:ids=>`後続: ${ids}`,
@@ -454,7 +459,7 @@
       addTask:"+Task",addTaskTip:"Add a task",up:"Move up",down:"Move down",addBelow:"Add task below",del:"Delete",
       addChild:"Add a child task (nest)",addChildLabel:"+sub",
       unsaved:"Unsaved changes…",savedAt:"",saveFail:"Save failed",savePending:"Not saved (external change)",
-      calTip:"Pick a date",addMs:"+MS",addMsTip:"Add a milestone",msLabelPh:"name",milestone:"Milestone",
+      calTip:"Pick a date",addMs:"+MS",addMsTip:"Add a milestone",msLabelPh:"name",milestone:"Milestone",msFoldTip:"Click to fold the milestone band to one line (long names are shortened; hover for full text)",msExpandTip:"Click to expand the milestone band (show all labels)",
       startDelayTip:n=>`Start delay +${n}d`, endDelayTip:(n,act)=>`Finish delay +${n}d${act?" (active)":""}`,
       structCritTip:"On the critical path (if this slips, the whole project slips)",
       structPredTip:ids=>`Depends on: ${ids}`, structSuccTip:ids=>`Blocks: ${ids}`,
@@ -490,6 +495,7 @@
   let structPreds=new Map(), structSuccs=new Map(), structSelId=null;  // 構造タブ：クリックで依存の連鎖をハイライト（#66・矢印描画の軽量代替）
   let activeView="time";if(["progress","structure"].includes(lsGet("wbsView")))activeView=lsGet("wbsView");  // 右ペイン:時間(ガント)/進捗(完了率)/構造(クリティカルパス・#66)。既定=時間
   let timeScale="day";{const v=lsGet("wbsTimeScale");if(v==="week"||v==="month")timeScale=v;}  // 時間ビューの軸スケール:日/週/月。既定=日
+  let msFold=lsGet("wbsMsFold")==="1";                                    // MS帯(#26)の折りたたみ：true=1段に省略表示。既定=展開
   let pendingScaleCenter=false, lastRangeStart=null, lastDayPx=null;       // 日/週切替時だけ「表示中央の日付」を保ってスクロール復元（#pendingCenterと同型のワンショット）
   // 状態フィルタ(#91)：表示専用＝rows(行)を間引くだけ。データ(wbs.json)も横軸(時間範囲)も不変。既存_calcで3排他状態を判定
   const STATES=[{k:"todo",test:c=>!c.actualStart},{k:"wip",test:c=>!!c.actualStart&&!c.allDone},{k:"done",test:c=>!!c.allDone}];
@@ -617,6 +623,8 @@
   function saveColW(k){lsSet(COL_RESIZE[k].ls,String(colW[k]));}
   function effCols(){return COLS.filter(c=>{const g=COL_CG[c.key];return !(g&&colCollapsed.has(g));});}  // 畳んだ列は完全に消す（隙間を作らない）。+/−はタブ帯の上に絶対配置
 
+  const msMeasureCtx=(()=>{let c=null;return()=>{c=c||document.createElement("canvas").getContext("2d");  // MSラベル幅の実測用（#26）。SVG<text>と同じフォント
+    c.font="10px "+getComputedStyle(document.body).fontFamily;return c;};})();
   const isColor=s=>typeof s==="string"&&/^#[0-9a-fA-F]{3,8}$/.test(s);
   function normalizeProjects(d){
     if(!d||typeof d!=="object")return [];                         // null等の非オブジェクト→空
@@ -1105,6 +1113,42 @@
       return strows;
     }
 
+    // --- マイルストーン帯構築（#26） ---
+    // ラベルはヘッダの専用帯に描く（行に重ねない）。幅は measureText で実測（文字数×定数だと半角で過大＝衝突判定が膨らむ）
+    // 展開=近接ラベルをレーン（縦段）に逃がして全文／折りたたみ=1段・次のMSまでに収まらない分は「…」で省略（全文は<title>）
+    function buildMsBand(){
+      if(!mvis.length)return {band:"",bandH:0};
+      const ctx=msMeasureCtx(); const tw=s=>ctx.measureText(s).width;
+      const PAD=3, LANE=16, TOP=3;
+      const fit=(s,maxW)=>{if(tw(s)<=maxW)return s;                          // 末尾を削って「…」付きで maxW に収める
+        let a=[...s]; while(a.length&&tw(a.join("")+"…")>maxW)a.pop(); return a.length?a.join("")+"…":"";};
+      let out="", lanes=1;
+      const lbox=(m,col,lx,lane,w,text)=>`<g><title>${esc(m.date+" "+String(m.label??""))}</title>`
+        +`<rect x="${lx}" y="${TOP+lane*LANE}" width="${w}" height="14" rx="2" fill="${col}"></rect>`
+        +(text?`<text x="${lx+PAD}" y="${TOP+11+lane*LANE}" font-size="10" fill="#fff">${esc(text)}</text>`:"")+`</g>`;
+      if(!msFold){
+        const laneEnd=[];                                                    // 各レーンの直近ラベル右端x
+        mvis.forEach(({m,col,x})=>{
+          const lbl=String(m.label??""), w=Math.ceil(tw(lbl))+PAD*2;         // label欠損でも落とさない
+          const lx=(x+2+w>ganttW)?Math.max(0,x-2-w):x+2;                    // 右端はみ出しならラベルを線の左側へ寄せる（見切れ防止・クランプ）
+          let lane=0; while(lane<laneEnd.length&&laneEnd[lane]>lx-3)lane++;  // 直近ラベルが終わってる最初のレーンへ
+          laneEnd[lane]=lx+w+3; lanes=Math.max(lanes,lane+1);
+          out+=lbox(m,col,lx,lane,w,lbl);});
+      }else{
+        let prevEnd=-Infinity;
+        mvis.forEach(({m,col,x},i)=>{
+          const lbl=String(m.label??""), full=Math.ceil(tw(lbl))+PAD*2;
+          let L=Math.max(x+2,prevEnd+3), R=i+1<mvis.length?mvis[i+1].x-1:ganttW;  // 右側＝次のMS線の手前まで
+          if(i+1===mvis.length&&R-L<full&&x-2-(prevEnd+3)>R-L){R=x-2;L=Math.max(prevEnd+3,x-2-full);}  // 末尾は右端に入らなければ左側へ
+          const w=Math.min(full,R-L); if(w<6)return;                         // 幅が取れない（同日・密集）＝描かない。件数は帯見出しの(N)で示す
+          const text=w>=full?lbl:fit(lbl,w-PAD*2);
+          out+=lbox(m,col,L,0,w,text); prevEnd=L+w;});
+      }
+      const bandH=TOP+lanes*LANE+2;
+      const lines=mvis.map(({col,x})=>`<line x1="${x}" y1="0" x2="${x}" y2="${bandH}" stroke="${col}" stroke-width="1.5" stroke-dasharray="4 3"></line>`).join("");
+      return {band:`<div id="msband" style="height:${bandH+1}px"><svg width="${ganttW}" height="${bandH}" viewBox="0 0 ${ganttW} ${bandH}">${lines}${out}</svg></div>`,bandH:bandH+1};  // +1=帯の下罫線
+    }
+
     // --- SVGオーバーレイ構築 ---
     // 土日/祝日シェード・マイルストーン線・イナズマ線/点 を1つのSVG文字列として生成
     function buildSvgOverlay(){
@@ -1112,19 +1156,9 @@
       // 半透明なのでバー/イナズマ/本日線は後段で上書きされ視認性を損なわない
       let svg=weX.map(x=>`<rect class="we" x="${x}" y="0" width="${dayPx}" height="${rowsH}" fill="#d94f72" opacity="0.10"></rect>`).join("");
       // CSS変数(var(--x))はSVGのプレゼンテーション属性では解決されない → stroke/fill はリテラル色を書く
-      // 線は全高で重なってOK。ラベルだけ近接時に重ならないようレーン（縦段）に割り当てる
-      const mvis=ms.filter(m=>isDate(m.date)&&m.date>=rangeStart&&m.date<=rangeEnd)
-        .map(m=>({m,x:centerOf(m.date)})).sort((a,b)=>a.x-b.x);
-      const laneEnd=[];                                                    // 各レーンの直近ラベル右端x
-      mvis.forEach(({m,x})=>{
-        const col=isColor(m.color)?m.color:"#cc79a7";                     // 色は#hexのみ許可（注入防止）。既定=Okabe-Ito赤紫(青と安全に分離・#35）
-        const lbl=String(m.label??""), w=Math.max(28,lbl.length*11);      // label欠損でも落とさない
-        const lx=(x+2+w>ganttW)?Math.max(0,x-2-w):x+2;                    // 右端はみ出しならラベルを線の左側へ寄せる（見切れ防止・クランプ）
-        let lane=0; while(lane<laneEnd.length&&laneEnd[lane]>lx-3)lane++;  // 直近ラベルが終わってる最初のレーンへ
-        laneEnd[lane]=lx+w+3;
-        svg+=`<line x1="${x}" y1="0" x2="${x}" y2="${rowsH}" stroke="${col}" stroke-width="1.5" stroke-dasharray="4 3"></line>`
-           +`<rect x="${lx}" y="${1+lane*16}" width="${w}" height="14" rx="2" fill="${col}"></rect>`
-           +`<text x="${lx+3}" y="${12+lane*16}" font-size="10" fill="#fff">${esc(lbl)}</text>`;});
+      // 行には全高の点線だけ。ラベルはヘッダのMS帯(buildMsBand・#26)に描く＝WBS行のバーと重ならない
+      mvis.forEach(({col,x})=>{
+        svg+=`<line x1="${x}" y1="0" x2="${x}" y2="${rowsH}" stroke="${col}" stroke-width="1.5" stroke-dasharray="4 3"></line>`;});
       svg+=`<polyline points="${pts.map(p=>p[0].toFixed(1)+","+p[1]).join(" ")}" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-linejoin="round"></polyline>`;
       pts.slice(1,-1).forEach(p=>svg+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1]}" r="2.5" fill="#e11d48"></circle>`);
       return svg;
@@ -1133,7 +1167,8 @@
     // --- DOM注入＋表示切替 ---
     // 構築済みのHTML文字列を一括でDOMに書き込み、タブ・ビュー切替も行う
     function injectDOM(){
-      $("leftHead").innerHTML=lh;
+      document.documentElement.style.setProperty("--ms-h",msBandH+"px");     // 左右ヘッダを同じだけ伸ばす（帯なし=0＝従来と同寸）
+      $("leftHead").innerHTML=lh+(msBandH?`<div id="msHead" title="${esc(t(msFold?"msExpandTip":"msFoldTip"))}"><span class="caret">${msFold?"▶":"▼"}</span>${esc(t("milestone"))} (${mvis.length})</div>`:"");
       $("leftRows").innerHTML=lrows+`<div id="leftColHl"></div>`; leftColBounds=null;  // 列幅が変わりうるので境界キャッシュを無効化
       $("left").style.width=eCols.reduce((s,c)=>s+cw(c),0)+"px";
       let ctgl="",tx=0,lastCx=-99;                                               // 列折りたたみ +/−：畳んだ列は0幅＝隙間なし、+/−はタブ帯に絶対配置（アウトライン式）
@@ -1170,7 +1205,7 @@
         structHighlight();                                                     // 再描画のたびに選択状態を新しいDOMへ再適用
       }else{
         rh.className="head"; rh.style.width=ganttW+"px";
-        rh.innerHTML=`<div id="ym">${ym}</div><div id="dates">${dc}</div>`;
+        rh.innerHTML=`${msBand}<div id="ym">${ym}</div><div id="dates">${dc}</div>`;
         rb.style.width=ganttW+"px"; rb.style.height=rowsH+"px";
         rb.innerHTML=`<div id="ganttBg" style="width:${ganttW}px;height:${rowsH}px">${bg}</div>`
           +`<div id="grows">${grows}</div>`
@@ -1235,6 +1270,9 @@
     dcBounds=_dcBounds;   // 日付列の十字ハイライト用（mousemoveハンドラは render() 外の別スコープにあるため橋渡し）
     const {lrows, grows, progRows, pts, rowsH} = buildRowBodies();
     pts.push([xToday,rowsH]);
+    const mvis=ms.filter(m=>isDate(m.date)&&m.date>=rangeStart&&m.date<=rangeEnd)   // 範囲内のMS（x順）。線=オーバーレイ／ラベル=ヘッダのMS帯(#26)
+      .map(m=>({m,x:centerOf(m.date),col:isColor(m.color)?m.color:"#cc79a7"})).sort((a,b)=>a.x-b.x);  // 色は#hexのみ許可（注入防止）。既定=Okabe-Ito赤紫(青と安全に分離・#35）
+    const {band:msBand,bandH:msBandH} = activeView==="time"?buildMsBand():{band:"",bandH:0};  // 帯は時間ビューのみ
     const svg = buildSvgOverlay();
     const strows = activeView==="structure"?buildStructureRowBodies():"";       // 非アクティブ時は構築しない（他タブと同じ「片方だけ描く」方針）
     injectDOM();
@@ -1278,6 +1316,7 @@
   });
   // 全体caret: ▶=全展開 / ▼=全たたみ。実行前の状態をスナップショットし Ctrl+Z で復元（#52）
   $("leftHead").addEventListener("click",e=>{
+    if(e.target.closest("#msHead")&&lastData){msFold=!msFold;lsSet("wbsMsFold",msFold?"1":"0");render(lastData);return;}  // MS帯の折りたたみ（#26）
     if(e.target.id!=="allCaret"||!lastData)return;
     collapseSnapshot=new Set(collapsed);
     if(collapsed.size)collapsed.clear();                                     // どこか閉じている → 全展開

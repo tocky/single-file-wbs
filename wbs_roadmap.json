@@ -1597,6 +1597,61 @@
               "note": "#24 人間確認：開く・更新・編集保存・最近▾ 再オープン"
             }
           ]
+        },
+        {
+          "id": "10",
+          "name": "v1.9.0: マイルストーン帯",
+          "note": "#26：https://github.com/tocky/single-file-wbs/issues/26",
+          "children": [
+            {
+              "id": "10.1",
+              "name": "MS 帯と折りたたみ実装",
+              "qty": 1,
+              "hours": 4,
+              "assignee": "tocky",
+              "plan": {
+                "start": "2026-12-08",
+                "end": "2026-12-08"
+              },
+              "actual": {
+                "start": "2026-12-08",
+                "end": "2026-12-08"
+              },
+              "note": "#26 ラベルをヘッダの専用帯へ移設・▼/▶ 折りたたみ(localStorage)・measureText で幅実測・左右ヘッダ高さ同期"
+            },
+            {
+              "id": "10.2",
+              "name": "e2e テスト追加",
+              "qty": 1,
+              "hours": 2,
+              "assignee": "tocky",
+              "plan": {
+                "start": "2026-12-08",
+                "end": "2026-12-08"
+              },
+              "actual": {
+                "start": "2026-12-08",
+                "end": "2026-12-08"
+              },
+              "note": "#26 tests/e2e/test_milestone_band.py＋MS 多数 fixture。golden/pixel baseline の再生成"
+            },
+            {
+              "id": "10.3",
+              "name": "ドキュメント更新",
+              "qty": 1,
+              "hours": 1,
+              "assignee": "tocky",
+              "plan": {
+                "start": "2026-12-08",
+                "end": "2026-12-08"
+              },
+              "actual": {
+                "start": "2026-12-08",
+                "end": "2026-12-08"
+              },
+              "note": "#26 CLAUDE.md/CLAUDE.en.md の表示節"
+            }
+          ]
         }
       ]
     }

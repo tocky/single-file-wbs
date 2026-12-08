@@ -38,7 +38,8 @@ CAPTURE = r"""()=>{
   }));
   const ov = document.querySelector('#overlay');
   const poly = ov ? (ov.querySelector('polyline')||{}).getAttribute?.('points') : null;
-  const ms = ov ? [...ov.querySelectorAll('rect:not(.we)')].map(r=>r.getAttribute('fill')) : [];   // ラベル背景rect=マイルストーン色（列シェード.weは除外）
+  const msb = document.querySelector('#msband');                                                       // MSラベルはヘッダのMS帯(#26)
+  const ms = msb ? [...msb.querySelectorAll('rect')].map(r=>r.getAttribute('fill')) : [];             // ラベル背景rect=マイルストーン色
   const shade = ov ? [...ov.querySelectorAll('rect.we')].map(r=>+r.getAttribute('x')) : [];          // 土日/祝日の列シェードx（祝日設定で増減）
   const header = [...document.querySelectorAll('#leftHead .h, #leftHead .hgt, #leftHead .hsub')].map(h=>h.innerText);
   // stat(読込時刻)は実行ごとに変わる時計なので撮らない。本日依存(poly/進行中バー)は CLOCK_PIN で固定済み

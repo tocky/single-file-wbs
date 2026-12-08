@@ -33,7 +33,8 @@ with sync_playwright() as p:
     check(pg.evaluate("()=>document.querySelectorAll('#overlay script').length") == 0,
           "color注入: overlay内に<script>が無い")
     # 正当な #hex のMSは描画される（防御が過剰でない）
-    fills = pg.eval_on_selector_all("#overlay rect", "els=>els.map(e=>e.getAttribute('fill'))")
+    fills = pg.eval_on_selector_all("#overlay rect, #overlay line, #msband rect, #msband line",   # MSラベルはヘッダのMS帯(#26)・線はオーバーレイ
+                                    "els=>els.map(e=>e.getAttribute('fill')||e.getAttribute('stroke'))")
     check(any(f == "#22c55e" for f in fills), "color注入: 正当な#hexは描画される")
     # 不正colorはデフォルト色に落ちる＝生の不正文字列はfillに出ない
     check(all(f is None or f.startswith("#") for f in fills),
