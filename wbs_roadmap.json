@@ -1615,7 +1615,7 @@
               },
               "actual": {
                 "start": "2026-12-08",
-                "end": null
+                "end": "2026-12-08"
               },
               "note": "#26 ラベルをヘッダの専用帯へ移設・▼/▶ 折りたたみ(localStorage)・measureText で幅実測・左右ヘッダ高さ同期"
             },
@@ -1631,7 +1631,7 @@
               },
               "actual": {
                 "start": "2026-12-08",
-                "end": null
+                "end": "2026-12-08"
               },
               "note": "#26 tests/e2e/test_milestone_band.py＋MS 多数 fixture。golden/pixel baseline の再生成"
             },
@@ -1647,7 +1647,7 @@
               },
               "actual": {
                 "start": "2026-12-08",
-                "end": null
+                "end": "2026-12-08"
               },
               "note": "#26 CLAUDE.md/CLAUDE.en.md の表示節"
             }
